@@ -1,0 +1,62 @@
+name: Verify Wave4Spectral (Lean 4.35.0 + Dual Zero-Float Python)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Primary Zero-Float Verifier (+ 6 Negative Controls)
+        run: python verify.py --controls
+
+      - name: Run Blind Zero-Math Independent Verifier (+ 6 Negative Controls)
+        run: python verify_independent.py --controls
+
+      - name: Install elan and Lean 4.35.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build zero-Mathlib Lean 4.35.0 formalization
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -DwarningAsError=true VerifyAxioms.lean
+
+      - name: Verify ZERO sorry / admit / native_decide / custom axioms in solution modules
+        working-directory: lean
+        run: |
+          python3 -c '
+          import pathlib, re, sys
+          bad = []
+          for p in sorted(pathlib.Path(".").rglob("*.lean")):
+              if p.name in ("PalomarChallenge.lean",):
+                  continue
+              txt = p.read_text(encoding="utf-8")
+              clean = "\n".join(l.split("--", 1)[0] for l in txt.splitlines())
+              for tok in ("sorry", "admit", "native_decide"):
+                  if re.search(rf"\b{tok}\b", clean):
+                      bad.append((str(p), tok))
+              if re.search(r"^\s*axiom\b", clean, flags=re.M):
+                  bad.append((str(p), "axiom"))
+          if bad:
+              print("FORBIDDEN TOKENS FOUND:", bad)
+              sys.exit(1)
+          print("CLEAN: zero sorry / admit / native_decide / custom axiom in all solution modules.")
+          '
+
+      - name: Verify SHA-256 checksums
+        run: sha256sum -c CHECKSUMS.sha256

@@ -1,0 +1,35 @@
+VERIFICATION RECEIPT — Wave 4 Spectral Unequal-Interval Cascade (Erdos Problem #142)
+====================================================================================
+Author:      Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
+Affiliation: Independent Researcher, Spokane, Washington, USA
+Repository:  https://github.com/0thernes/erdos-142-wave4-spectral-unequal-cascade
+Date:        2026-12-16
+Status:      Unrefereed research preprint (not peer reviewed). Erdos Problem #142 remains open.
+
+1. STANDALONE ZERO-MATHLIB LEAN 4.35.0 MULTI-KERNEL AUDIT (lean/MULTI_KERNEL_AUDIT.json)
+   - Toolchain:                 leanprover/lean4:v4.35.0 (autoImplicit=false, zero Mathlib)
+   - lake build:                PASS (20/20 jobs, 0 warnings, 0 errors)
+   - VerifyAxioms.lean:         PASS (-DwarningAsError=true, 35 decls strictly within [propext, Classical.choice, Quot.sound])
+   - leanchecker --fresh:       PASS (157.19s)
+   - leanchecker-paranoid:      PASS (146.25s)
+   - leanexport:                OK (8,273,909 bytes, 1.36s, 6 Palomar target declarations)
+   - con-leche:                 PASS (13.44s)
+   - con-ron:                   PASS (10.20s)
+   - nanoda_bin (Rust):         PASS (53.58s, 2,434 declarations checked with zero typechecker errors)
+   - Live sorry tamper test:    PASS (REJECTED, rc=1, 0.64s)
+   - Note on lean4lean:         SKIP (upstream binary does not yet parse Lean 4.35 module headers)
+
+2. DUAL ZERO-SHARED-CODE ZERO-FLOAT PURE-STDLIB PYTHON VERIFIERS
+   - python verify.py --controls:
+     PASS (1.493s): 6,116 coprime D=2 pairs, 16,496 Stage-1 cases, 1,576 compressed mod-16 survivors,
+     5/5 peel-p5 duals > 1/63, 48/48 mixed-p6 duals > 1/63, 10,935 shifted-endpoint period-3 cases,
+     12/12 world records via 18-term atanh, 6/6 adversarial negative controls REJECTED.
+   - python verify_independent.py --controls:
+     PASS (0.250s, zero `import math`): polynomial long division (z-1)^9 | W(z) & Q_{2,3}(z) | W(z),
+     4,194,304 FULL mod-16 words, 295,245 FULL mod-3 words, 16,496 Stage-1 cases,
+     12/12 world records via big-int repeated-squaring log2, 6/6 blind negative controls REJECTED.
+
+3. MANUSCRIPT & CLEAN-ROOM ARXIV TARBALL
+   - paper/main.pdf:            10 pages, Tectonic RC=0, 0 warnings, 0 overfull/underfull hboxes
+   - dist/arxiv_submission.tar.gz: Clean-room extracted & recompiled with Tectonic RC=0
+   - Visual QA:                 All 3 figures (300 DPI) and all 10 rendered PDF pages inspected

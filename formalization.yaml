@@ -1,0 +1,27 @@
+schema_version: "0.4"
+title: "Wave 4 Spectral Unequal-Interval Cascade: Universal Quadratic 1/2-Span Linear Collapse, Octic Mod-16 SNF Recurrences, and Shifted-Endpoint Period-3 Bounds for Erdos Problem #142"
+description: "Constructive zero-Mathlib Lean 4.35.0 formalization of four new theorems for Rankin-type AP-free lower bounds (Erdos Problem #142): (1) Universal D=2 Quadratic 1/2-Span Dichotomy forcing minimal period q in {1,2,3,5} and collapsing the quadratic binning threshold K(2,r) ~ (9/pi^2)r^2 to linear k = max(26, 2r) with fixed multiplier M = 900 for all k >= 26; (2) Stage-1 (D=1) all-kill unequal intervals certifying rho_1(9) = 23/30 > 3/4 (32 cases) and rho_1(25..32) > 6/7 (16,464 cases); (3) Universal shift-invariant 6-term mod-16 SNF congruence (all s : Nat) and compressed Farkas certificates breaking O'Bryant's 1/256 octic barrier across k = 22..25 (up to +11.87% at k = 25); and (4) Self-contained octic p=5 peeling (5 duals > 1/63), mixed-p6 exclusion (48 duals > 1/63), and shifted-endpoint [L_p, U_p) period-3 certificates breaking 1/81 across k = 28..32 (up to +6.00% at k = 32), certifying twelve new global world records C_9 < 8.376154 and C_22..C_32 with C_32 < 9.595376 (-52.02% vs O'Bryant)."
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+lean_version: "leanprover/lean4:v4.35.0"
+root_dir: "lean"
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+targets:
+  - "Wave4Spectral.Palomar.target_quadratic_halfspan_and_linear_collapse"
+  - "Wave4Spectral.Palomar.target_stage1_period4_and_period7_all_kill"
+  - "Wave4Spectral.Palomar.target_octic_mod16_snf_and_k22_25"
+  - "Wave4Spectral.Palomar.target_octic_shifted_period3_and_duals"
+  - "Wave4Spectral.Palomar.target_headline_twelve_world_records"
+  - "Wave4Spectral.Palomar.target_strict_dominance_all_12"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+source:
+  kind: "preprint"
+  notes: "Accompanied by dual zero-shared-code zero-float pure-stdlib Python Fraction verifiers (verify.py --controls and verify_independent.py --controls; 4,194,304 full mod-16 words + 295,245 full mod-3 words; 12/12 adversarial negative controls rejected). Unrefereed research preprint (not peer reviewed); Erdos Problem #142 remains open."

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Wave4Spectral.Palomar.target_quadratic_halfspan_and_linear_collapse",
+    "Wave4Spectral.Palomar.target_stage1_period4_and_period7_all_kill",
+    "Wave4Spectral.Palomar.target_octic_mod16_snf_and_k22_25",
+    "Wave4Spectral.Palomar.target_octic_shifted_period3_and_duals",
+    "Wave4Spectral.Palomar.target_headline_twelve_world_records",
+    "Wave4Spectral.Palomar.target_strict_dominance_all_12"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

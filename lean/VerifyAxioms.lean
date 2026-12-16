@@ -1,0 +1,44 @@
+module
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+
+public import Solution
+public import PalomarSolution
+public import NonVacuity
+public import AdversarialTests
+
+#print axioms Solution.t1_quadratic_halfspan_dichotomy
+#print axioms Solution.t2_stage1_period4_and_period7
+#print axioms Solution.t3_octic_mod16_snf_and_k22_25
+#print axioms Solution.t4_octic_shifted_period3_and_duals
+#print axioms Solution.t5_headline_twelve_records
+#print axioms Solution.t6_strict_dominance_all_12
+#print axioms Wave4Spectral.Palomar.target_quadratic_halfspan_and_linear_collapse
+#print axioms Wave4Spectral.Palomar.target_stage1_period4_and_period7_all_kill
+#print axioms Wave4Spectral.Palomar.target_octic_mod16_snf_and_k22_25
+#print axioms Wave4Spectral.Palomar.target_octic_shifted_period3_and_duals
+#print axioms Wave4Spectral.Palomar.target_headline_twelve_world_records
+#print axioms Wave4Spectral.Palomar.target_strict_dominance_all_12
+#print axioms Wave4Spectral.QuadraticHalfSpan.open_half_interval_unique
+#print axioms Wave4Spectral.QuadraticHalfSpan.mean_zero_equally_spaced_start
+#print axioms Wave4Spectral.QuadraticHalfSpan.universal_quadratic_halfspan_dichotomy
+#print axioms Wave4Spectral.QuadraticHalfSpan.interlacing_4pt_kills_quadratic
+#print axioms Wave4Spectral.QuadraticHalfSpan.linear_threshold_collapse_all_k_ge_26
+#print axioms Wave4Spectral.Stage1Period4And7.stage1_pair_interpolation_sound
+#print axioms Wave4Spectral.Stage1Period4And7.stage1_single_interpolation_sound
+#print axioms Wave4Spectral.Stage1Period4And7.all_stage1_period4_and_period7_certified
+#print axioms Wave4Spectral.OcticMod16SNF.snfBinom_mod16_all_s
+#print axioms Wave4Spectral.OcticMod16SNF.snfInhom_mod16_eq_8_all_s
+#print axioms Wave4Spectral.OcticMod16SNF.backward_mod16_unique
+#print axioms Wave4Spectral.OcticMod16SNF.all_octic_mod16_k22_25_certified
+#print axioms Wave4Spectral.OcticShiftedPeriod3.octic_cyclotomic_norms_and_lucas_mod3
+#print axioms Wave4Spectral.OcticShiftedPeriod3.all_octic_shifted_p3_k28_32_certified
+#print axioms Wave4Spectral.MainBounds.wave4_tier4_k9_certified
+#print axioms Wave4Spectral.MainBounds.wave4_tier5_k22_32_certified
+#print axioms Wave4Spectral.MainBounds.wave4_strict_dominance_all_12_records
+#print axioms Wave4Spectral.NonVacuity.nonvac_dichotomy_q7
+#print axioms Wave4Spectral.NonVacuity.nonvac_linear_collapse_k32
+#print axioms Wave4Spectral.AdversarialTests.refutes_over_tight_c32_target
+#print axioms Wave4Spectral.AdversarialTests.refutes_over_tight_c9_target
+#print axioms Wave4Spectral.AdversarialTests.refutes_inflated_stage1_k9
+#print axioms Wave4Spectral.AdversarialTests.refutes_period6_halfspan

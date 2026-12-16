@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Universal Quadratic 1/2-Span Linear Collapse, Octic Mod-16 Smith Normal Form Recurrences, and Shifted-Endpoint Period-3 Bounds for Erdos Problem #142"
+message: "If you use this preprint, Lean 4 formalization, or witness certificates, please cite it as below."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos-142-wave4-spectral-unequal-cascade"
+url: "https://github.com/0thernes/erdos-142-wave4-spectral-unequal-cascade"
+keywords:
+  - "Erdos Problem #142"
+  - "arithmetic progressions"
+  - "Rankin construction"
+  - "Smith normal form"
+  - "Lean 4"
+  - "formal verification"

@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "wave4_spectral_cascade",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
