@@ -1,26 +1,23 @@
-# Wave 4 Spectral Unequal-Interval Cascade for Erdős Problem #142
+# Progression-free sets and unequal intervals
 
-**Author:** Alexander Stephen Donahue ([ORCID: 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648))  
-**Affiliation:** Independent Researcher, Spokane, Washington, USA  
-**Contact:** `0_0@0thernes.art` · [https://github.com/0thernes](https://github.com/0thernes)  
-**Status:** Unrefereed research preprint (not peer reviewed). Erdős Problem #142 remains open.
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Claim-by-claim evidence](CLAIMS.md) · [Reproduction](REPLICATION.md) · [Limitations](LIMITATIONS.md)
 
-## Headline Breakthroughs (Four New Theorems, Twelve New World-Record Bounds)
+Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Unrefereed preprint, revised 20 December 2026 with AI assistance.
 
-1. **Theorem 1 — Universal $D=2$ Quadratic $1/2$-Span Dichotomy & Linear-Threshold Collapse (`QuadraticHalfSpan.lean`):**
-   - Every $p$-periodic component $u:\mathbb{Z}/p\mathbb{Z}\to\mathbb{R}$ of a degree-$2$ circle sequence with $\Delta^2 u_i = \theta - e_i$ ($e_i \in \{0,1\}$) and $\operatorname{span}(u) < 1/2$ MUST have minimal period $q \in \{1,2,3,5\}$.
-   - Coupled with $4$-point interlacing divided differences, this collapses Lewis's quadratic threshold $K(2,r) = 5 + 3(A_r-1) \sim \frac{9}{\pi^2} r^2$ (`239` for $\rho_2 = 8/17$) to **linear $k = \max(26, 2r)$** (`32` for $\rho_2 = 8/17$, a **$7.47\times$ collapse**) with **fixed multiplier $M = 900$**, certifying $\rho_2(k) = \frac{\lfloor k/2 \rfloor}{2(\lfloor k/2 \rfloor + 1)} \to \frac{1}{2}$ at rate $O(1/k)$ for **every** $k \ge 26$.
-2. **Theorem 2 — Stage-1 ($D=1$) All-Kill Unequal-Interval Laws (`Stage1Period4And7.lean`):**
-   - Proves $\rho_1(9) = 23/30 = 0.766667 > 3/4$ ($m=2, M=12$; kills all 8 primitive period-$4$ modes, 32/32 cases) and $\rho_1(25..32) \in [2033/2352, 129141/148960] > 6/7$ ($m=7, M=420$; kills all 42 primitive period-$7$ modes, 16,464/16,464 cases) with zero linear-sum binning required.
-3. **Theorem 3 — Octic ($D=8$) SNF Mod-16 Congruence & First Break of $1/256$ Below $K(8,\{2\})=26$ (`OcticMod16SNF.lean`):**
-   - Proves the exact telescoping law $v_{2(s+1)} - v_{2s} = 256\binom{2s}{7}$ and shift-invariant 6-term mod-16 congruence $7p_{2s}+5p_{2s+2}+6p_{2s+4}-6p_{2s+6}+3p_{2s+8}+p_{2s+10} \equiv 8 \pmod{16}$ for **all** $s \in \mathbb{N}$.
-   - Backward invertibility ($7 \cdot 7 \equiv 1 \pmod{16}$) compresses $16^5 = 1{,}048{,}576$ words to $48\text{--}1{,}024$ survivors, shattering O'Bryant's $1/256$ barrier across $k = 22, 23, 24, 25$ (up to **$+11.87\%$** at $k=25$).
-4. **Theorem 4 — Self-Contained Octic Period-6 Exclusion & First Shifted-Endpoint $[L_p, U_p)$ Period-3 Certificates (`OcticShiftedPeriod3.lean`):**
-   - Certifies 5/5 exact integer peel-$p=5$ duals ($>1/63$) and 48/48 exact integer mixed-$p_6$ duals ($>1/63$) at $k \ge 26$, then uses Lucas mod-3 decoupling and lifted lower endpoints $L_2 > 0$ to shatter Campaign 19's $1/81$ barrier across $k = 28, 29, 30, 31, 32$ (up to **$+5.99\%$** at $k=32$, 10,935 decoupled / 295,245 full words verified).
+The Wave 4 study considers Rankin-type lower bounds for $r_k(N)$, the largest size of a subset of $[0,N)$ avoiding nonconstant arithmetic progressions of length $k$. The paper combines a periodic decomposition, interpolation and finite checks of unequal intervals. The analytic transfer to a bound for $r_k(N)$ depends on the stated hypotheses and cited results. The [Lean code](lean/Wave4Spectral) covers the arithmetic described below. Erdős problem 142 asks for an asymptotic formula.
 
-## Twelve New World-Record Rankin Constants ($k = 9$ and $k = 22\text{--}32$)
+## What can be checked here
 
-| $k$ | Prior Record (Source) | **Wave-4 $C_k$** | $\Delta C_k$ | Cut vs O'Bryant |
+* **Quadratic rows.** The paper reduces a real periodic sequence with binary second differences up to a constant and span below $1/2$ to the possible periods $1,2,3,5$. [Lean](lean/Wave4Spectral/QuadraticHalfSpan.lean) checks the integer cases after reduction, including the two obstruction estimates, interpolation identity and threshold arithmetic. For $r=16$, $\sum_{p\le16}\varphi(p)=80$. Thus the earlier formula gives $5+3(80-1)=242$. The restricted-frequency argument uses 32 positions at this parameter, with multiplier 900.
+* **Linear and octic rows.** [Stage 1](lean/Wave4Spectral/Stage1Period4And7.lean) checks 32 and 16,464 cases. The [modulo-16 calculation](lean/Wave4Spectral/OcticMod16SNF.lean) reduces the search at lengths 22 through 25. The [shifted-endpoint calculation](lean/Wave4Spectral/OcticShiftedPeriod3.lean) uses 10,935 residue pairs representing 295,245 completions by independence.
+* **Period five.** The [separate Python check](check_peel.py) solves all 50 nonzero zero-sum masks on the 26 sites. The five stored certificates use four distinct dual vectors. Their worst-case ratio is $1106273/29866850>1/63$. Allowing 16 distinct placements inside the same window gives $1/25$. These are finite computations under the decomposition and integrality hypotheses.
+* **Coefficients.** [Lean](lean/Wave4Spectral/MainBounds.lean) evaluates rational expressions. The [tests](test_evidence.py) match the twelve rows to the inputs in the Lean source. Real logarithms require the error bounds in the paper and a correct implementation of those bounds.
+
+## Fixed numerical comparisons
+
+The table reports upper endpoints for the coefficient expression under the chosen inputs. Smaller values give stronger lower bounds when the same transfer theorem applies. Column four compares displayed endpoints. The last column uses the O'Bryant baseline. Neither difference measures the gain in set size at a specified length.
+
+| $k$ | Fixed comparison | **Wave-4 $C_k$** | $\Delta C_k$ | Change vs O'Bryant |
 |---:|---:|---:|---:|---:|
 | **9** | `8.544244` (Lewis 2026) | **`8.376154`** | `-0.168090` | `-25.96%` |
 | **22** | `12.142403` (Wave 3) | **`12.136842`** | `-0.005561` | `-39.32%` |
@@ -35,14 +32,14 @@
 | **31** | `10.419738` (Wave 3) | **`10.189471`** | `-0.230267` | `-49.05%` |
 | **32** | `9.837145` (Wave 3) | **`9.595394`** | `-0.241751` | **`-52.02%`** |
 
-## Repository Layout
+These are comparisons with specified earlier values. The pinned Lewis collection reports smaller coefficients for both [$k=9$](https://github.com/ZachL111/erdos-142/blob/51801158fdfaca691de9aa423e6a38eec4c5013b/COMPARISON.md) (8.3622849327) and [$k=32$](https://github.com/ZachL111/erdos-142/blob/51801158fdfaca691de9aa423e6a38eec4c5013b/higher-k-lifts/main.tex) (9.098392). The $k=9$ baseline above comes from the [periodic components paper](https://github.com/ZachL111/erdos-142/blob/51801158fdfaca691de9aa423e6a38eec4c5013b/periodic-lifts/main.tex). No comparison here establishes priority. Historical identifiers containing the word “record” are retained to keep proof and data references stable.
 
-- `paper/main.tex`, `paper/main.pdf`, `paper/references.bib`, `paper/figures/` — 10-page AMS-LaTeX preprint (0 warnings, 0 overfull hboxes) & 300-DPI figures.
-- `dist/Donahue_2026_wave4_spectral_unequal_cascade.pdf`, `dist/arxiv_submission.tar.gz` — Frozen PDF and clean-room arXiv source tarball.
-- `lean/` — Standalone zero-Mathlib Lean 4.35.0 formalization (`RatMath`, `QuadraticHalfSpan`, `Stage1Period4And7`, `OcticMod16SNF`, `OcticShiftedPeriod3`, `MainBounds`, `Challenge`, `Solution`, `PalomarChallenge`, `PalomarSolution`, `NonVacuity`, `AdversarialTests`, `VerifyAxioms`, `comparator.json`, `run_multi_kernel_audit.py`, `MULTI_KERNEL_AUDIT.json`).
-- `witness_wave4_spectral.json`, `verify.py`, `verify_independent.py` — Exact rational witness JSON and dual zero-shared-code zero-float verifiers (`12/12` controls rejected).
-- `CLAIMS.md`, `LIMITATIONS.md`, `STATEMENT_FIDELITY.md`, `REPLICATION.md`, `VERIFICATION_RECEIPT.txt`, `CHECKSUMS.sha256`, `formalization.yaml`, `CITATION.cff`, `.zenodo.json`.
+## Changing one input at length 32
 
-## License
+Keeping Lewis's first three parameters and terminal factor fixed, the [rational interval calculation](check_comparison.py) gives $9.098391753<B<9.098391754$ with his octic input. Substituting the Wave 4 octic input gives **$9.079610771988<B<9.079610771989$**. The [supplementary Lean check](lean/Comparison.lean) verifies the two rational tests at 9.079610 and 9.079611. The paper gives the formula and error bound. Inferring an improved construction for $r_{32}(N)$ would require a proof that the lifting steps can be combined.
 
-Code and Lean 4 formalization: Apache-2.0 (`LICENSE`). Manuscript and documentation: CC-BY-4.0 (`LICENSE-DOCS`).
+## Replay and attribution
+
+Use the [replication guide](REPLICATION.md) to check all distributed hashes, run the two Python verifiers, check the period-five phases and audit the 35 named Lean reports. [Citation](CITATION.cff) · [Code under Apache-2.0](LICENSE) · [Manuscript and documentation under CC BY 4.0](LICENSE-DOCS).
+
+Cite a specific revision. The original tagged edition and its external checker receipts predate these corrections.

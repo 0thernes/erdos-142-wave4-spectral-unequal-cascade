@@ -1,49 +1,57 @@
-name: Verify Wave4Spectral (Lean 4.35.0 + Dual Zero-Float Python)
+name: Verify the Wave 4 evidence
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          python-version: '3.12'
+          persist-credentials: false
 
-      - name: Run Primary Zero-Float Verifier (+ 6 Negative Controls)
-        run: python verify.py --controls
-
-      - name: Run Blind Zero-Math Independent Verifier (+ 6 Negative Controls)
-        run: python verify_independent.py --controls
-
-      - name: Install elan and Lean 4.35.0
+      - name: Check distributed file hashes
         run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          git ls-files -- ':!CHECKSUMS.sha256' | LC_ALL=C sort > "$RUNNER_TEMP/expected"
+          cut -c 67- CHECKSUMS.sha256 | LC_ALL=C sort | diff -u "$RUNNER_TEMP/expected" -
+          sha256sum --check --strict CHECKSUMS.sha256
 
-      - name: Build zero-Mathlib Lean 4.35.0 formalization
-        working-directory: lean
+      - name: Check the finite inputs and rejection controls
         run: |
-          lake build
-          lake env lean -DwarningAsError=true VerifyAxioms.lean
+          python3 verify.py --controls
+          python3 verify_independent.py --controls
+          python3 check_peel.py
+          python3 check_comparison.py
+          python3 -m unittest -v test_evidence
 
-      - name: Verify ZERO sorry / admit / native_decide / custom axioms in solution modules
+      - name: Install the pinned Linux elan release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check --strict -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check the paper bundle and 36 Lean reports
+        run: python3 audit_evidence.py
+
+      - name: Scan solution sources for prohibited tokens
         working-directory: lean
         run: |
           python3 -c '
           import pathlib, re, sys
           bad = []
           for p in sorted(pathlib.Path(".").rglob("*.lean")):
-              if p.name in ("PalomarChallenge.lean",):
+              if ".lake" in p.parts or p.name == "PalomarChallenge.lean":
                   continue
               txt = p.read_text(encoding="utf-8")
               clean = "\n".join(l.split("--", 1)[0] for l in txt.splitlines())
@@ -55,8 +63,5 @@ jobs:
           if bad:
               print("FORBIDDEN TOKENS FOUND:", bad)
               sys.exit(1)
-          print("CLEAN: zero sorry / admit / native_decide / custom axiom in all solution modules.")
+          print("Source scan passed.")
           '
-
-      - name: Verify SHA-256 checksums
-        run: sha256sum -c CHECKSUMS.sha256

@@ -92,8 +92,8 @@ def fig1_world_records(w: dict) -> None:
                  ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#0f172a")
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels([str(k) for k in ks_12])
-    ax2.set_title("(b) Absolute Constant Drop $-\\Delta C_k$ Across All 12 Records")
-    ax2.set_xlabel("Progression length $k$ (red: vs ZachL111; blue/teal: vs Wave 3)")
+    ax2.set_title("(b) Absolute Constant Drop $-\\Delta C_k$ Across All 12 Comparisons")
+    ax2.set_xlabel("Progression length $k$ (red: vs Lewis; blue/teal: vs Wave 3)")
     ax2.set_ylabel("Improvement $C_k^{\\mathrm{prior}} - C_k^{\\mathrm{Wave\\,4}}$")
     ax2.set_ylim(0, max(drops) * 1.18)
     ax2.grid(axis="y", alpha=0.25, ls=":")
@@ -101,7 +101,7 @@ def fig1_world_records(w: dict) -> None:
     # Custom legend patches on right panel
     from matplotlib.patches import Patch
     handles = [
-        Patch(fc="#be123c", ec="#1e293b", label="$k=9$ ($D{=}1$ $m{=}2$ vs ZachL111)"),
+        Patch(fc="#be123c", ec="#1e293b", label="$k=9$ ($D{=}1$ $m{=}2$ vs Lewis)"),
         Patch(fc="#2563eb", ec="#1e293b", label="$k=22\\text{–}25$ ($D{=}8$ mod-16 + $D{=}1$ p7)"),
         Patch(fc="#0f766e", ec="#1e293b", label="$k=26\\text{–}32$ ($D{=}2$ collapse + $D{=}1$ p7 + $D{=}8$ p3)"),
     ]
@@ -173,13 +173,13 @@ def fig2_quadratic_collapse() -> None:
     K_quad = [5 + 3 * (A[r - 1] - 1) for r in rs]
     K_lin = [max(26, 2 * r) for r in rs]
 
-    ax2.plot(rs, K_quad, "-", color="#dc2626", lw=2.0, label="ZachL111 $K(2, r) = 5 + 3(A_r - 1) \\sim \\frac{9}{\\pi^2} r^2$")
+    ax2.plot(rs, K_quad, "-", color="#dc2626", lw=2.0, label="Baseline $K(2, r) = 5 + 3(A_r - 1) \\sim \\frac{9}{\\pi^2} r^2$")
     ax2.plot(rs, K_lin, "-", color="#0f766e", lw=2.2, label="Wave 4 (Thm. 1): $k = \\max(26, 2r)$ ($M = 900$ fixed)")
     ax2.fill_between(rs, K_lin, K_quad, where=(np.array(K_quad) > np.array(K_lin)), color="#14b8a6", alpha=0.18)
 
     ax2.scatter([16], [K_quad[14]], color="#dc2626", s=45, zorder=5)
     ax2.scatter([16], [32], color="#0f766e", s=55, zorder=5)
-    ax2.annotate("$\\rho_2 = 8/17$ ($r=16$):\n$239 \\to 32$ ($7.47\\times$ collapse)",
+    ax2.annotate("$\\rho_2 = 8/17$ ($r=16$):\n$242 \\to 32$ ($7.5625\\times$ collapse)",
                  xy=(16, 32), xytext=(22, 22), fontsize=8.0, fontweight="bold", color="#0f766e",
                  arrowprops=dict(arrowstyle="->", color="#0f766e", lw=1.1),
                  bbox=dict(boxstyle="round,pad=0.25", fc="#f0fdfa", ec="#0f766e", lw=0.8))

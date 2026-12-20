@@ -10,17 +10,31 @@ Uses completely independent algorithms from verify.py:
   - Exact polynomial long division over Z[z] to verify (z-1)^9 | sum w_i z^i and Q_{2,3}(z) | sum w_i z^i.
   - FULL brute-force enumeration over ALL 1,048,576 (16^5) mod-16 words for D=8 Period-2 (k=22..25)!
   - FULL brute-force enumeration over ALL 3 * 19,683 = 59,049 mod-3 words (NOT just 2,187 decoupled!) for D=8 Period-3 (k=28..32)!
-  - Big-integer repeated-squaring bounds 2^a < r^b < 2^(a+1) (independent of atanh!) for all 12 world records C_k!
+  - Big-integer repeated-squaring bounds 2^a < r^b < 2^(a+1) (independent of atanh!) for all 12 comparisons C_k!
   - With --controls: runs 6 independent adversarial negative controls that MUST all be rejected!
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import copy
 import json
 import time
 from fractions import Fraction
 from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Assertions are required. Run Python without -O or PYTHONOPTIMIZE.")
+
+
+def unique_fields(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON field {key}")
+        obj[key] = value
+    return obj
+
 
 ROOT = Path(__file__).resolve().parent
 
@@ -289,7 +303,7 @@ def verify_blind_octic_mod16_full_1m(d8_p2: dict) -> int:
     return total_words_checked
 
 
-def verify_blind_octic_p3_full_59k(d8_p3: dict) -> int:
+def verify_blind_octic_p3_pairs(d8_p3: dict) -> int:
     """
     BLIND INDEPENDENT CHECK of D=8 Peel p=5 + Mixed p=6 (via exact polynomial long division!) +
     Shifted-Endpoint [L_p, U_p) Period-3 over ALL 3 * 3^9 = 59,049 FULL mod-3 words per k!
@@ -327,7 +341,7 @@ def verify_blind_octic_p3_full_59k(d8_p3: dict) -> int:
         (1, [1, 0, -1], 2, 1),   # r1_double: high = cls 2, low = cls 1
         (2, [-1, 1, 0], 0, 2),   # r2_double: high = cls 0, low = cls 2
     ]
-    full_words_verified = 0
+    full_words_represented = 0
     # Verify Lucas's theorem explicitly on C(9, j) mod 3!
     for j in range(1, 9):
         assert icomb(9, j) % 3 == 0
@@ -398,12 +412,18 @@ def verify_blind_octic_p3_full_59k(d8_p3: dict) -> int:
                         for pos_t, neg_t, rhs_i in wits_full
                     ):
                         raise AssertionError(f"Blind shifted p=3 k={k} mask={mi} survived!")
-                    full_words_verified += 27  # 27 valid choices of decoupled third class c_other!
-    assert full_words_verified == 5 * 3 * 19683
-    return full_words_verified
+                    full_words_represented += 27  # 27 valid choices of decoupled third class c_other!
+    assert full_words_represented == 5 * 3 * 19683
+    return full_words_represented
 
 
 def verify_blind_records(witness: dict) -> int:
+    # Pin the published rows, including baseline, gamma and inherited densities.
+    # The separate arithmetic below must also pass on those exact inputs.
+    rows = witness["world_records_12"]
+    assert set(rows) == {str(k) for k in (9, *range(22, 33))}
+    assert all(row["k"] == int(key) for key, row in rows.items())
+    payload = json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()
     recs = witness["world_records_12"]
     assert len(recs) == 12
     for k_str, rec in recs.items():
@@ -422,6 +442,7 @@ def verify_blind_records(witness: dict) -> int:
         assert c_lb ** n < Fraction(n ** n) * prod_lb
         assert Fraction(n ** n) * prod_ub < c_ub ** n
         assert c_ub < pr_ck
+    assert hashlib.sha256(payload).hexdigest() == "1a78d8d605895996d9b3f723402618d50fd7d9d78d8a88da8afcbd75cf985c8d"
     return len(recs)
 
 
@@ -429,12 +450,12 @@ def verify_all_blind(witness: dict) -> dict:
     t0 = time.time()
     s1_cnt = verify_blind_stage1(witness["stage1_unequal"])
     m16_cnt = verify_blind_octic_mod16_full_1m(witness["octic_mod16_p2"])
-    p3_cnt = verify_blind_octic_p3_full_59k(witness["octic_shifted_p3"])
+    p3_cnt = verify_blind_octic_p3_pairs(witness["octic_shifted_p3"])
     rec_cnt = verify_blind_records(witness)
     return {
         "stage1_cases": s1_cnt,
         "octic_mod16_full_1M_words": m16_cnt,
-        "octic_p3_full_59k_words": p3_cnt,
+        "octic_p3_words_represented": p3_cnt,
         "world_records_via_repeated_squaring": rec_cnt,
         "elapsed_sec": round(time.time() - t0, 3),
     }
@@ -482,7 +503,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--controls", action="store_true")
     args = ap.parse_args()
-    witness = json.loads((ROOT / "witness_wave4_spectral.json").read_text(encoding="utf-8"))
+    witness = json.loads((ROOT / "witness_wave4_spectral.json").read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
     stats = verify_all_blind(witness)
     print(f"BLIND ZERO-MATH INDEPENDENT VERIFIER PASS: {json.dumps(stats)}", flush=True)
     if args.controls:

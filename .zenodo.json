@@ -2,7 +2,7 @@
   "title": "Universal Quadratic 1/2-Span Linear Collapse, Octic Mod-16 Smith Normal Form Recurrences, and Shifted-Endpoint Period-3 Bounds for Erdos Problem #142",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Unrefereed research preprint (not peer reviewed) with standalone zero-Mathlib Lean 4.35.0 formalization and dual zero-float Python verifiers establishing four new theorems and twelve sharpened Rankin-type AP-free lower bounds (k = 9 and k = 22..32, C_9 < 8.376154, C_32 < 9.595394) for Erdos Problem #142. Erdos Problem #142 remains open.",
+  "description": "Integer lemmas, finite checks for periodic rows and rational comparisons at twelve specified inputs. Real-sequence reductions, logarithm estimates and analytic transfer require the written argument. The standalone period-five phase test is computational. No priority claim. The manuscript is an unrefereed preprint. Code is Apache-2.0. Documentation and manuscript are CC BY 4.0.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",

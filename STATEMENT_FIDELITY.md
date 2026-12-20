@@ -1,6 +1,8 @@
-# Statement Fidelity Audit
+# Reading the Lean declarations
 
-This document maps every headline theorem in `paper/main.tex` to its exact Lean 4.35.0 declaration in `lean/` and confirms absence of vacuity loopholes, division-by-zero junk values, or weakened hypotheses.
+The names below refer to the arithmetic portions of the paper. In particular, the conclusion of the dichotomy includes two alternatives giving obstruction cases. Deducing a period restriction for real-valued functions requires the paper to exclude them. The interpolation lemma quantifies over integer coefficients. The constant comparisons evaluate rational surrogates and require separate analytic justification.
+
+The Palomar challenge is an input template. The solution and the printed dependency list are separate. Check [the full file](lean/Wave4Spectral/MainBounds.lean) for all twelve coefficient evaluations. A bundled target can select fewer components.
 
 1. **Theorem 1.1 (Universal $D=2$ $1/2$-Span Dichotomy & Linear-Threshold Collapse):**
    - `Wave4Spectral.QuadraticHalfSpan.open_half_interval_unique`: exact integer-scaled uniqueness on $(-q, q)$ (`0 < q` explicit).
@@ -19,7 +21,7 @@ This document maps every headline theorem in `paper/main.tex` to its exact Lean 
 4. **Theorem 1.4 (Octic Peel-$p=5$, Mixed-$p_6$ & Shifted-Endpoint Period-3):**
    - `Wave4Spectral.OcticShiftedPeriod3.octic_cyclotomic_norms_and_lucas_mod3`: exact $L^1$ norms (`126, 84, 57`) and Lucas mod-3 vanishing of $\binom{9}{1..8}$.
    - `Wave4Spectral.OcticShiftedPeriod3.all_octic_shifted_p3_k28_32_certified`: verifies all 5 peel-$p=5$ duals ($> 1/63$), all 48 mixed-$p_6$ duals ($> 1/63$), Lagrange moment orthogonality of every shifted-endpoint witness, $0 \le L_p \le U_p \le 1/63$, and exhaustive kill of all $5 \times 3 \times 729 = 10{,}935$ decoupled cases across $k = 28..32$.
-5. **Corollary 1.5 (Twelve World-Record Rankin Constants):**
+5. **Corollary 1.5 (Twelve Fixed Coefficient Comparisons):**
    - `Wave4Spectral.MainBounds.wave4_tier4_k9_certified`, `wave4_tier5_k22_32_certified`, `wave4_strict_dominance_all_12_records`: strict rational upper-bound inequalities using conservative `log2UB` (`lnxUB / ln2LB`), paired with formal lower-bound refutations in `AdversarialTests.lean`.
 6. **Non-Vacuity & Adversarial Controls:**
-   - `NonVacuity.lean` instantiates all universally quantified theorems on concrete inputs; `AdversarialTests.lean` proves false over-tight bounds (`C_32 < 9.595`, `C_9 < 8.376`) and inflated Stage-1 caps are strictly rejected; both Python verifiers reject `6/6` adversarial negative controls (`12/12` total).
+   - `NonVacuity.lean` instantiates selected theorems on concrete inputs; `AdversarialTests.lean` checks that tighter targets on these fixed inputs (`C_32 < 9.595`, `C_9 < 8.376`) and inflated Stage-1 caps are rejected. Both Python verifiers reject `6/6` adversarial negative controls (`12/12` total).

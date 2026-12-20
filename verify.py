@@ -11,12 +11,13 @@ Verifies from witness_wave4_spectral.json with ZERO floating-point arithmetic:
   3. Octic (D=8) SNF 6-term mod-16 congruence + exact Lagrange Farkas witnesses + 48..1024 compressed survivors (k = 22..25).
   4. Octic (D=8) self-contained peel p=5 (5/5 duals > 1/63) + mixed u2+u3 (48/48 duals > 1/63) +
      shifted-endpoint [L_p, U_p) Period-3 unequal intervals (k = 28..32, 10,935/10,935 decoupled cases).
-  5. Exact 18-term range-reduced atanh rational certification of all 12 new world records (k = 9, 22..32).
+  5. Exact 18-term range-reduced atanh rational certification of all 12 fixed comparisons (k = 9, 22..32).
   6. With --controls: runs 6 adversarial negative controls that MUST all be rejected!
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import copy
 import itertools
 import json
@@ -25,6 +26,19 @@ import sys
 import time
 from fractions import Fraction
 from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Assertions are required. Run Python without -O or PYTHONOPTIMIZE.")
+
+
+def unique_fields(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON field {key}")
+        obj[key] = value
+    return obj
+
 
 ROOT = Path(__file__).resolve().parent
 
@@ -356,6 +370,12 @@ def _solve_q(A: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]:
 
 
 def verify_records(witness: dict) -> int:
+    # Pin the published rows, including baseline, gamma and inherited densities.
+    # The separate arithmetic below must also pass on those exact inputs.
+    rows = witness["world_records_12"]
+    assert set(rows) == {str(k) for k in (9, *range(22, 33))}
+    assert all(row["k"] == int(key) for key, row in rows.items())
+    payload = json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()
     recs = witness["world_records_12"]
     s1 = witness["stage1_unequal"]
     d8_p2 = witness["octic_mod16_p2"]
@@ -391,6 +411,7 @@ def verify_records(witness: dict) -> int:
         assert c_lb ** n < Fraction(n ** n) * prod_lb
         assert Fraction(n ** n) * prod_ub < c_ub ** n
         assert c_ub < pr_ck, f"k={k}: C_k {c_ub} not strictly below prior {pr_ck}"
+    assert hashlib.sha256(payload).hexdigest() == "1a78d8d605895996d9b3f723402618d50fd7d9d78d8a88da8afcbd75cf985c8d"
     return len(recs)
 
 
@@ -464,7 +485,7 @@ def main() -> int:
     ap.add_argument("--controls", action="store_true", help="Run 6 adversarial negative controls")
     args = ap.parse_args()
 
-    witness = json.loads((ROOT / "witness_wave4_spectral.json").read_text(encoding="utf-8"))
+    witness = json.loads((ROOT / "witness_wave4_spectral.json").read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
     stats = verify_all(witness)
     print(f"PRIMARY ZERO-FLOAT VERIFIER PASS: {json.dumps(stats)}", flush=True)
     if args.controls:

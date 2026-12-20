@@ -34,17 +34,17 @@ Universal Quadratic \texorpdfstring{$1/2$}{1/2}-Span Linear Collapse, Octic Mod-
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
+
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 16, 2026}
+\date{December 16, 2026, revised December 20, 2026}
 \subjclass[2020]{Primary 11B25, 11B30; Secondary 05D10, 68V15}
 \keywords{Erd\H{o}s Problem \#142, progression-free sets, Rankin construction, periodic circle lifts, Smith normal form, shifted-endpoint unequal intervals, Lean 4 formalization}
 
 \begin{document}
 
 \begin{abstract}
-We establish four new structural and computational theorems for Rankin-type digit-lifting lower bounds on $r_k(N)$, the maximum size of a subset of $\{0,\dots,N-1\}$ containing no nontrivial $k$-term arithmetic progression (Erd\H{o}s Problem~\#142). First, we prove a \emph{Universal $D=2$ Quadratic $1/2$-Span Dichotomy}: every periodic component $u:\Z/p\Z\to\R$ of a degree-$2$ circle sequence inside an interval of length $<1/2$ must have minimal period $q \in \{1,2,3,5\}$. Coupled with four-point interlacing divided differences, this collapses the quadratic periodic-lift threshold $K(2,r) = 5 + 3(A_r-1) \sim \frac{9}{\pi^2}r^2$ of Lewis~(2026) to the \emph{linear} threshold $k = \max(26, 2r)$ with \emph{fixed} multiplier $M=900$, proving $\rho_2(k) \ge \lfloor k/2\rfloor / (2(\lfloor k/2\rfloor + 1)) \to 1/2$ at rate $O(1/k)$ for all $k \ge 26$ (e.g., $\rho_2(32) = 8/17$ at $k=32$ instead of $k=239$, a $7.47\times$ collapse). Second, we prove all-kill Stage-1 ($D=1$) unequal-interval laws eliminating all primitive period-$4$ modes at $k=9$ ($m=2$, $\rho_1(9) = 23/30 > 3/4$) and all $42$ primitive period-$7$ modes across $k=25\text{--}32$ ($m=7$, reaching $\rho_1(32) = 129141/148960 > 6/7$). Third, at octic degree $D=8$, Smith normal form analysis of $[\binom{2t}{j}]_{0\le t,j\le 8}$ yields a universal shift-invariant $6$-term congruence $7p_{2s}+5p_{2s+2}+6p_{2s+4}-6p_{2s+6}+3p_{2s+8}+p_{2s+10}\equiv 8\pmod{16}$ for all $s\ge 0$, compressing $16^5 = 1{,}048{,}576$ words to $48\text{--}1{,}024$ survivors and breaking O'Bryant's $1/256$ barrier across $k=22\text{--}25$ (up to $+11.87\%$ at $k=25$). Fourth, we give a self-contained octic period-$5$ peeling ($5$ integer duals $>1/63$) and mixed period-$6$ exclusion ($48$ integer duals $>1/63$) at $k\ge 26$, enabling Lucas-decoupled \emph{shifted-endpoint} $[L_p, U_p)$ period-$3$ unequal intervals that break the $1/81$ barrier across $k=28\text{--}32$ (up to $+5.99\%$ at $k=32$). Together, these results sharpen twelve explicit Rankin constants $C_k$ ($k=9$ and $k=22\text{--}32$), cutting $C_9$ from $8.544244$ to $C_9 < 8.376154$ and breaking the $9.60$ milestone at $C_{32} < 9.595394$ ($-52.02\%$ below O'Bryant's $20.0$). All algebraic theorems, finite certificates, and rational $\operatorname{atanh}$ constant evaluations are verified in standalone zero-Mathlib Lean~4.35.0 and independently cross-checked by dual zero-float Python verifiers.
+We study Rankin-type digit lifting for $r_k(N)$, the largest size of a subset of $\{0,\ldots,N-1\}$ with no nonconstant $k$-term arithmetic progression. A periodic component with binary second differences up to a constant and span below $1/2$ has minimal period in $\{1,2,3,5\}$. Interlacing the extrema yields a quadratic lifting criterion at $k\ge\max(26,2r)$ with fixed multiplier $900$. We also examine unequal intervals for linear lifts, a congruence modulo $16$ for octic lifts, and shifted endpoints for period three. For twelve specified sets of inputs, we compare exponent coefficients with fixed earlier values. At $k=32$ the coefficient expression lies between $9.595393$ and $9.595394$. Lean checks integer identities, finite certificates and rational comparisons. The reduction from real sequences, estimates for logarithms and analytic transfer require separate mathematical arguments. We make no claim of priority or an asymptotic formula for $r_k(N)$.
 
 \medskip\noindent\textbf{Status \& Epistemic Notice.} This is an unrefereed research preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains open.
 \end{abstract}
@@ -59,7 +59,7 @@ Let $r_k(N)$ denote the maximum cardinality of a subset $A \subset [0, N) \cap \
 \label{eq:rankin-form}
 r_k(N) \ge N \cdot 2^{-(C_k + o(1)) L^{1/n}} \qquad (N \to \infty),
 \end{equation}
-where the leading binary exponent constant $C_k$ is given by the composition law~\cite[Proposition~2]{zach2026}:
+where the leading binary exponent constant $C_k$ is given by the composition law~\cite[Proposition~3]{zach2026}:
 \begin{equation}
 \label{eq:ck-formula}
 C_k = n \left( 2^{n-1} \gamma_{k, 2^{n-1}} \prod_{j=0}^{n-2} \lgb\!\left(\frac{1}{\rho_{2^j}(k)}\right) \right)^{1/n}.
@@ -68,13 +68,13 @@ Here $\rho_D(k) \in (0,1)$ is an admissible circle-alphabet density at degree $D
 
 In~\cite{zach2026}, Lewis introduced periodic-component lifting with quadratic threshold $K(D,r) = 2D + 1 + (D+1)(A_r - 1)$, where $A_r = \sum_{p=1}^{r} \varphi(p) \sim \frac{3}{\pi^2} r^2$, obtaining strong explicit bounds for $5 \le k \le 16$ (including $C_9 < 8.544244$). In Wave~3~\cite{donahue2026wave3}, we introduced the Cyclotomic $L^1$ Spectral Cascade, breaking O'Bryant's uniform Tier-5 constant $C_k = 20.0$ across all $k = 17\text{--}32$ (reaching $C_{26\text{--}31} < 10.419738$ and $C_{32} < 9.837145$). However, four structural bottlenecks remained:
 \begin{enumerate}
-\item At $D=2$, obtaining $\rho_2 = r/(2(r+1))$ required $k \ge K(2,r) \sim \frac{9}{\pi^2}r^2$ (so $k=239$ for $\rho_2 = 8/17$) and an exponentially growing multiplier $M_r = \lcm(1,\dots,r)^2$; Wave~3 plateaued at $\rho_2 = 11/24$ for all $k=26\text{--}32$.
+\item At $D=2$, obtaining $\rho_2 = r/(2(r+1))$ required $k \ge K(2,r) \sim \frac{9}{\pi^2}r^2$ (so $k=242$ for $\rho_2 = 8/17$) and an exponentially growing multiplier $M_r = \lcm(1,\dots,r)^2$; Wave~3 plateaued at $\rho_2 = 11/24$ for all $k=26\text{--}32$.
 \item At Stage~1 ($D=1$), $k=9$ stalled at $\rho_1 = 3/4$ and $k=25\text{--}32$ plateaued at $\rho_1 = 6/7$.
 \item At octic degree $D=8$, all lengths $k=17\text{--}25$ below the period-$2$ threshold $K(8,\{2\}) = 26$ were stuck at O'Bryant's baseline $\rho_8 = 1/256$.
 \item For $k=26\text{--}32$, the octic density plateaued at $\rho_8 = 1/81$, because standard zero-anchored unequal intervals $[0, U_p)$ cannot kill the single-form period-$3$ mask where high positions carry zero $9$-th difference while low positions cycle modulo~$3$.
 \end{enumerate}
 
-In this paper (Wave~4), we resolve all four bottlenecks unconditionally via four new theorems.
+We study these four restrictions under the digit-transfer hypotheses of the cited construction. Our comparisons use specified reference values. For instance, the $k=9$ entry improves the earlier periodic-lifts value in~\cite{zach2026}, while the separate table in~\cite{lewiscomparison} reports $8.3622849327$, smaller than our $8.376154$.
 
 \begin{theorem}[Universal $D=2$ Quadratic $1/2$-Span Dichotomy and Linear-Threshold Collapse]
 \label{thm:quadratic-dichotomy}
@@ -83,7 +83,7 @@ Let $u:\Z/p\Z \to \R$ be any $p$-periodic sequence satisfying $\df^2 u_i = \thet
 \label{eq:rho2-linear}
 \rho_2(k) = \frac{\lfloor k/2 \rfloor}{2(\lfloor k/2 \rfloor + 1)}
 \end{equation}
-is admissible at $(k, 2)$ with \emph{fixed} multiplier $M = \lcm(1,2,3,5)^2 = 900$ independent of $k$. In particular, $\rho_2(26) = \rho_2(27) = 13/28$, $\rho_2(28) = \rho_2(29) = 7/15$, $\rho_2(30) = \rho_2(31) = 15/32$, and $\rho_2(32) = 8/17$ (collapsing the required length from $K(2,16) = 239$ to $k=32$).
+is admissible at $(k, 2)$ with \emph{fixed} multiplier $M = \lcm(1,2,3,5)^2 = 900$ independent of $k$. In particular, $\rho_2(26) = \rho_2(27) = 13/28$, $\rho_2(28) = \rho_2(29) = 7/15$, $\rho_2(30) = \rho_2(31) = 15/32$, and $\rho_2(32) = 8/17$ (collapsing the required length from $K(2,16) = 242$ to $k=32$).
 \end{theorem}
 
 \begin{theorem}[Stage-1 All-Kill Unequal-Interval Laws for Period~$4$ and Period~$7$]
@@ -95,14 +95,14 @@ For any $p \ge 2$ and $\rho < 1$, every $p$-periodic Stage-1 component $u$ with 
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Octic SNF Mod-$16$ Congruence and First Break of $1/256$ Below $K(8,\{2\})=26$]
+\begin{theorem}[Octic SNF Mod-$16$ Congruence and Bounds Beyond $1/256$ Below $K(8,\{2\})=26$]
 \label{thm:octic-mod16}
 Let $v_i = 1 + \sum_{j=1}^{8} (-1)^j 2^{j-1} \binom{i}{j}$ be the degree-$8$ Newton interpolant of $e_i = \mathbf{1}_{i\text{ even}}$ on $0 \le i \le 8$. For every $s \in \N$, $v_{2(s+1)} - v_{2s} = 256\binom{2s}{7}$, whence $256 \mid (v_{2s} - 1)$, and the $6$-term coefficient vector $a = (7, 5, 6, -6, 3, 1)$ satisfies both $\sum_{r=0}^5 a_r \binom{2(s+r)}{j} \equiv 0 \pmod{16}$ for all $0 \le j \le 8$ and $\sum_{r=0}^5 a_r (v_{2(s+r)}-1)/256 \equiv 8 \pmod{16}$. Consequently, every alternating period-$2$ octic row ($\df^9 y_i = -(-1)^i$) with $m=16$ obeys the shift-invariant recurrence
 \begin{equation}
 \label{eq:snf-mod16}
 7 p_{2s} + 5 p_{2s+2} + 6 p_{2s+4} - 6 p_{2s+6} + 3 p_{2s+8} + p_{2s+10} \equiv 8 \pmod{16} \qquad (\forall s \ge 0).
 \end{equation}
-Because $7 \cdot 7 \equiv 1 \pmod{16}$, any five consecutive even labels uniquely determine the full word, compressing $16^5 = 1{,}048{,}576$ words to at most $48\text{--}1{,}024$ survivors. Exact rational $10$-point Lagrange Farkas certificates yield the first strict improvements over O'Bryant's $\rho_8 = 1/256 = 0.00390625$ for $k=22,23,24,25$ (with $M=16$):
+Because $7 \cdot 7 \equiv 1 \pmod{16}$, any five consecutive even labels uniquely determine the full word, compressing $16^5 = 1{,}048{,}576$ words to at most $48\text{--}1{,}024$ survivors. Exact rational $10$-point Lagrange Farkas certificates yield strict improvements over O'Bryant's $\rho_8 = 1/256 = 0.00390625$ for $k=22,23,24,25$ (with $M=16$):
 \begin{align*}
 \rho_8(22) &= \frac{64817}{16384000}, &
 \rho_8(23) &= \frac{165917}{40960000}, \\
@@ -115,8 +115,8 @@ Because $7 \cdot 7 \equiv 1 \pmod{16}$, any five consecutive even labels uniquel
 \label{thm:octic-shifted-p3}
 For $k \ge 26$, every degree-$8$ circle sequence in $[0, 1/63)$ satisfies $\Phi_2(E)\Phi_3(E)\Phi_5(E)\df^9 y = 0$ (since $L(8,\{2,3,5\}) = 57 < 63$). Furthermore:
 \begin{enumerate}
-\item Five exact integer dual vectors orthogonal to $\deg \le 8$, $(-1)^i$, and period-$3$ prove $u_5 \equiv 0$ ($\min\rho = 1/25 > 1/63$).
-\item Forty-eight exact integer dual vectors orthogonal to $\deg \le 8$ exclude all mixed $u_2 + u_3$ modes with $1 \le |m_2| \le 4$ and $u_3 \ne 0$ ($\min\rho = 0.01623518 > 1/63$).
+\item Five stored certificates use four distinct dual vectors. Their worst phase has ratio $1106273/29866850>1/63$, excluding nonzero $u_5$. Including reversals and translations supported on the original window raises the minimum to $1/25$.
+\item Forty-eight exact integer dual vectors orthogonal to $\deg \le 8$ exclude all mixed $u_2 + u_3$ modes with $1 \le |m_2| \le 4$ and $u_3 \ne 0$ ($\min\rho \approx 0.01623518 > 1/63$).
 \item By Lucas's theorem, $\df^9 p_i \equiv p_{i+9} - p_i \pmod{3}$, decoupling the $3^9 = 19{,}683$ mod-$3$ words per mask into three independent residue blocks of size $27$. Using \emph{shifted-endpoint} intervals $y_i \in [L_{p_i}, U_{p_i}) \subset [0, 1/63)$ with $L_2 > 0$, exact $10$-point interlacing certificates kill three complementary period-$3$ masks across all $3 \times 729 = 2{,}187$ decoupled (hence all $59{,}049$ full) words, breaking $\rho_8 = 1/81$ across $k=28\text{--}32$ with $M = 768$:
 \begin{align*}
 \rho_8(28) &= \frac{29221}{2362500}, &
@@ -127,7 +127,7 @@ For $k \ge 26$, every degree-$8$ circle sequence in $[0, 1/63)$ satisfies $\Phi_
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[Twelve New World-Record Rankin Constants for $k=9$ and $k=22\text{--}32$]
+\begin{corollary}[Twelve Explicit Rankin Constants for $k=9$ and $k=22\text{--}32$]
 \label{cor:twelve-records}
 Substituting Theorems~\ref{thm:quadratic-dichotomy}--\ref{thm:octic-shifted-p3} into~\eqref{eq:ck-formula} yields twelve strictly improved binary Rankin constants $C_k$ (Table~\ref{tab:scoreboard}), certified via zero-float range-reduced rational $\operatorname{atanh}$ arithmetic in both Lean~4.35.0 and independent Python verifiers. In particular, $C_9 < 8.376154$ ($-0.168090$ below Lewis~\cite{zach2026}) and $C_{32} < 9.595394$ ($-0.241751$ below Wave~3~\cite{donahue2026wave3}, cutting O'Bryant's $20.0$ by $52.02\%$).
 \end{corollary}
@@ -135,7 +135,7 @@ Substituting Theorems~\ref{thm:quadratic-dichotomy}--\ref{thm:octic-shifted-p3} 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_wave4_world_records.png}
-\caption{Wave-4 Rankin exponent progression: (a) Tier-5 ($n=5$, $k=17\text{--}32$) certified upper bounds compared against O'Bryant~\cite{obryant2011} and Wave~3~\cite{donahue2026wave3}, crossing the $9.60$ threshold at $C_{32} < 9.595394$; (b) absolute drop $-\df C_k$ across all twelve new world records ($k=9$ against~\cite{zach2026} and $k=22\text{--}32$ against~\cite{donahue2026wave3}).}
+\caption{Wave-4 Rankin exponent progression: (a) Tier-5 ($n=5$, $k=17\text{--}32$) certified upper bounds compared against O'Bryant~\cite{obryant2011} and Wave~3~\cite{donahue2026wave3}, crossing the $9.60$ threshold at $C_{32} < 9.595394$; (b) absolute drop $-\df C_k$ across all twelve fixed comparisons ($k=9$ against~\cite{zach2026} and $k=22\text{--}32$ against~\cite{donahue2026wave3}).}
 \label{fig:records}
 \end{figure}
 \FloatBarrier
@@ -143,7 +143,7 @@ Substituting Theorems~\ref{thm:quadratic-dichotomy}--\ref{thm:octic-shifted-p3} 
 \section{Proof of Theorem~\ref{thm:quadratic-dichotomy}: The Universal \texorpdfstring{$D=2$}{D=2} \texorpdfstring{$1/2$}{1/2}-Span Dichotomy}
 \label{sec:quadratic}
 
-We give the complete self-contained proof of Theorem~\ref{thm:quadratic-dichotomy} (formalized symbolically for all $q, a \in \N$ and $k \ge 26$ in \texttt{Wave4Spectral/QuadraticHalfSpan.lean}).
+The following argument reduces the question about real sequences to integer cases. The file \texttt{QuadraticHalfSpan.lean} treats the arithmetic after this reduction.
 
 \begin{proof}[Proof of Theorem~\ref{thm:quadratic-dichotomy}]
 \textbf{Part 1 (Dichotomy for all periods $p \ge 1$).}
@@ -168,31 +168,32 @@ u_{i+3} - u_i = v_i + v_{i+1} + v_{i+2} = \frac{2r-2}{2r+1} = 1 - \frac{3}{q} \g
 \]
 again contradicting $\spanop(u) < 1/2$.
 \end{itemize}
-Thus $q \in \{1, 2, 3, 5\}$ is forced unconditionally.
+Thus $q \in \{1, 2, 3, 5\}$ is forced under the stated hypotheses.
 
 \medskip\noindent\textbf{Part 2 (Linear-threshold collapse for all $k \ge 26$).}
-Fix $k \ge 26$, $r = \lfloor k/2 \rfloor \ge 13$, and $\rho = r/(2(r+1)) < 1/2$. For any circle quadratic $(x_0,\dots,x_{k-1}) \in [0,\rho)^k$, since $k \ge 2r \ge r + 3$, Lemma~3 of~\cite{zach2026} decomposes $x_i = P(i) + u_i$ with $\deg P \le 2$ and $u$ mean-zero $p$-periodic ($1 \le p \le r$). Since $|\df^2 x_i| < 2\rho < 1$ and $\df^2 x_i \equiv t \pmod{1}$, either $t=0$ (forcing $u \equiv 0$, $q=1$) or $\df^2 x_i = t - e_i$ ($e_i \in \{0,1\}$), whence summing over a period forces $\df^2 u_i = \theta - e_i$ with $\theta = m/p \in [0,1]$. Let $r_{\max}, r_{\min} \in \{0,\dots,p-1\}$ achieve $\max u$ and $\min u$. Since $k \ge 2r \ge 2p$, the four interlacing indices $\{r_{\max}, r_{\min}, r_{\max}+p, r_{\min}+p\}$ lie inside $\{0,\dots,k-1\}$. Writing $a_1 < b_1 < a_2 < b_2$ for these four positions (up to swapping max/min), the positive Lagrange weights
+Fix $k \ge 26$, $r = \lfloor k/2 \rfloor \ge 13$, and $\rho = r/(2(r+1)) < 1/2$. For any circle quadratic $(x_0,\dots,x_{k-1}) \in [0,\rho)^k$, since $k \ge 2r \ge r + 3$, Lemma~4 of~\cite{zach2026} decomposes $x_i = P(i) + u_i$ with $\deg P \le 2$ and $u$ mean-zero $p$-periodic ($1 \le p \le r$). Since $|\df^2 x_i| < 2\rho < 1$ and $\df^2 x_i \equiv t \pmod{1}$, either $t=0$ (forcing $u \equiv 0$, $q=1$) or $\df^2 x_i = t - e_i$ ($e_i \in \{0,1\}$), whence summing over a period forces $\df^2 u_i = \theta - e_i$ with $\theta = m/p \in [0,1]$. If $m=0$ or $m=p$, all $e_i$ agree over a period, so $\df^2 u=0$. Periodicity and zero mean then give $u=0$ and $q=1$. Otherwise $0<\theta<1$ and the extrema are distinct. In this case let $r_{\max}, r_{\min} \in \{0,\dots,p-1\}$ achieve $\max u$ and $\min u$. Since $k \ge 2r \ge 2p$, the four interlacing indices $\{r_{\max}, r_{\min}, r_{\max}+p, r_{\min}+p\}$ lie inside $\{0,\dots,k-1\}$. Writing $a_1 < b_1 < a_2 < b_2$ for these four positions (up to swapping max/min), the positive Lagrange weights
 \[
 w_{a_1} = (a_2-b_1)(b_2-b_1)(b_2-a_2),\quad w_{a_2} = (b_1-a_1)(b_2-a_1)(b_2-b_1),
 \]
 \[
 w_{b_1} = (a_2-a_1)(b_2-a_1)(b_2-a_2),\quad w_{b_2} = (b_1-a_1)(a_2-a_1)(a_2-b_1)
 \]
-satisfy $w_{a_1}+w_{a_2} = w_{b_1}+w_{b_2} =: W > 0$ and $w_{a_1}P(a_1) + w_{a_2}P(a_2) = w_{b_1}P(b_1) + w_{b_2}P(b_2)$ identically (verified symbolically in \texttt{interlacing\_4pt\_kills\_quadratic}). Substituting $P(i) = x_i - u_i$ gives
+satisfy $w_{a_1}+w_{a_2} = w_{b_1}+w_{b_2} =: W > 0$ and $w_{a_1}P(a_1) + w_{a_2}P(a_2) = w_{b_1}P(b_1) + w_{b_2}P(b_2)$ identically. This follows by expanding in $1,i,i^2$. Lean checks the integer identity, which gives the three monomial cases and hence the identity for all real coefficients by linearity. Substituting $P(i) = x_i - u_i$ gives
 \[
-W (u_{\max} - u_{\min}) = (w_{a_1} x_{a_1} + w_{a_2} x_{a_2}) - (w_{b_1} x_{b_1} + w_{b_2} x_{b_2}) < W\rho - 0 = W\rho,
+W (u_{\max} - u_{\min}) =
+\left|w_{a_1}x_{a_1}+w_{a_2}x_{a_2}-w_{b_1}x_{b_1}-w_{b_2}x_{b_2}\right| < W\rho,
 \]
-so $\spanop(u) < \rho < 1/2$. By Part~1, every row has minimal period $q \in \{1,2,3,5\}$. Applying Lemma~4 of~\cite{zach2026} over the fixed frequency set $\mathcal{U}_{\{2,3,5\}}$ of size $\varphi(2)+\varphi(3)+\varphi(5) = 7$ requires only
+so $\spanop(u) < \rho < 1/2$. By Part~1, every row has minimal period $q \in \{1,2,3,5\}$. Use the proof of the common-sum-of-squares lemma in~\cite{zach2026} with a restricted set of frequencies. Squaring a single row preserves its own period in the purely periodic term. Multiplying by a polynomial adds no new frequency, and the sum of squares has no products between distinct rows. Thus the nonconstant roots used in the recurrence have orders $2,3,5$ only. The constant root has multiplicity five and each other root has multiplicity three. Working over the fixed frequency set $\mathcal{U}_{\{2,3,5\}}$ of size $\varphi(2)+\varphi(3)+\varphi(5) = 7$ requires only
 \[
 K(2, \{2,3,5\}) = (2\cdot 2 + 1) + (2+1)\cdot 7 = 26 \le k
 \]
-positions and fixed multiplier $M = \lcm(1,2,3,5)^2 = 900$, proving admissibility of $\rho_2(k)$ for all $k \ge 26$.
+positions. In the integrality step the squared period of every row divides $900=\lcm(1,2,3,5)^2$. For fixed multiplier $900$, deleting the points with distance of $900x$ to the nearest integer below $1/d$ costs at most $2/d$ in measure. Bin the column sums of squares in intervals of length $d^{-6}$ as in the common-sum-of-squares lemma. Its argument with the above recurrence and multiplier gives the stated criterion.
 \end{proof}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_quadratic_halfspan_collapse.png}
-\caption{Theorem~\ref{thm:quadratic-dichotomy} illustrated: (a) exact minimum $\spanop(u)$ across minimal periods $q \in [2,25]$, showing that only $q \in \{2,3,5\}$ lie strictly below $1/2$; (b) collapse of the required length from Lewis's quadratic $K(2,r) \sim \frac{9}{\pi^2}r^2$ to our linear $k = \max(26, 2r)$ with fixed $M=900$ ($7.47\times$ reduction at $r=16$, $23.2\times$ at $r=50$).}
+\caption{Theorem~\ref{thm:quadratic-dichotomy} illustrated: (a) exact minimum $\spanop(u)$ across minimal periods $q \in [2,25]$, showing that only $q \in \{2,3,5\}$ lie strictly below $1/2$; (b) collapse of the required length from Lewis's quadratic $K(2,r) \sim \frac{9}{\pi^2}r^2$ to our linear $k = \max(26, 2r)$ with fixed $M=900$ ($7.5625\times$ reduction at $r=16$, $23.2\times$ at $r=50$).}
 \label{fig:quadratic}
 \end{figure}
 \FloatBarrier
@@ -200,14 +201,14 @@ positions and fixed multiplier $M = \lcm(1,2,3,5)^2 = 900$, proving admissibilit
 \section{Stage-1 All-Kill Unequal Intervals (\texorpdfstring{$k=9$}{k=9} and \texorpdfstring{$k=25\text{--}32$}{k=25--32})}
 \label{sec:stage1}
 
-Let $m \ge 2$ and consider $X = \bigcup_{p=0}^{m-1} \left[\frac{p}{m}, \frac{p+U_p}{m}\right)$ with $0 < U_p \le \frac{r}{r+1}$ and mean density $\rho_1 = \frac{1}{m}\sum_{p=0}^{m-1} U_p$. For any circle affine row $x_i \in X$, $y_i = \{mx_i\} \in [0, U_{p_i}) \subset [0, r/(r+1))$ decomposes as $y_i = b i + c + u_i$ with $p$-periodic $u_i$ ($p \le r$) by Lemma~3 of~\cite{zach2026} whenever $k \ge r+2$. Since $\df y_i \in (-1, 1)$ and $\df y_i \equiv t \pmod{1}$, any nonconstant period-$r$ component has $\df u_i = \frac{a}{r} - e_i$ ($e_i \in \{0,1\}$) and $\spanop(u) < 1$, so the $r$ values of $u_i$ lie in a half-open interval of length $1$ and are uniquely forced as $u_i - \min u = \{(ai+b)/r\}$ (Sturmian uniqueness; for primitive period $r$, $\gcd(a,r) = 1$). Since $\df^2(p_i + y_i) = m\df^2 x_i \equiv 0 \pmod{m}$ and $\df^2 y_i = \df^2 u_i \in \{-1, 0, +1\}$, the residue word obeys
+Let $m \ge 2$ and consider $X = \bigcup_{p=0}^{m-1} \left[\frac{p}{m}, \frac{p+U_p}{m}\right)$ with $0 < U_p \le \frac{r}{r+1}$ and mean density $\rho_1 = \frac{1}{m}\sum_{p=0}^{m-1} U_p$. For any circle affine row $x_i \in X$, $y_i = \{mx_i\} \in [0, U_{p_i}) \subset [0, r/(r+1))$ decomposes as $y_i = b i + c + u_i$ with $p$-periodic $u_i$ ($p \le r$) by Lemma~4 of~\cite{zach2026} whenever $k \ge r+2$. Since $\df y_i \in (-1, 1)$ and $\df y_i \equiv t \pmod{1}$, any nonconstant period-$r$ component has $\df u_i = \frac{a}{r} - e_i$ ($e_i \in \{0,1\}$) and $\spanop(u) < 1$, so the $r$ values of $u_i$ lie in a half-open interval of length $1$ and are uniquely forced as $u_i - \min u = \{(ai+b)/r\}$ (Sturmian uniqueness; for primitive period $r$, $\gcd(a,r) = 1$). Since $\df^2(p_i + y_i) = m\df^2 x_i \equiv 0 \pmod{m}$ and $\df^2 y_i = \df^2 u_i \in \{-1, 0, +1\}$, the residue word obeys
 \begin{equation}
 \label{eq:stage1-rec}
 p_{i+2} \equiv 2 p_{i+1} - p_i - \df^2 u_i \pmod{m}.
 \end{equation}
 Setting $T = (r-1)/r$, every high index ($u_i - \min u = T$) satisfies $b i + c < U_{p_i} - T$, while every low index ($u_i - \min u = 0$) satisfies $b i + c \ge 0$. A triple $i_1 < i_2 < i_3$ eliminates the word whenever either (i)~$i_1, i_3$ are low, $i_2$ is high, and $U_{p_{i_2}} \le T$ (\emph{single witness}), or (ii)~$i_1, i_3$ are high, $i_2$ is low, and $(i_3 - i_2) U_{p_{i_1}} + (i_2 - i_1) U_{p_{i_3}} \le (i_3 - i_1) T$ (\emph{pair witness}).
 
-When \emph{every} primitive period-$r$ mode $(a,b)$ and initial pair $(p_0, p_1) \in (\Z/m\Z)^2$ is eliminated, no linear sum-of-$y$ binning is required: every surviving row automatically has period $\le r-1$, and Lemma~4 of~\cite{zach2026} applies directly whenever $k \ge K(1, r-1) = 3 + 2(A_{r-1}-1)$.
+When \emph{every} primitive period-$r$ mode $(a,b)$ and initial pair $(p_0, p_1) \in (\Z/m\Z)^2$ is eliminated, no linear sum-of-$y$ binning is required: every surviving row automatically has period $\le r-1$, and Lemma~5 of~\cite{zach2026} applies whenever $k \ge K(1, r-1) = 3 + 2(A_{r-1}-1)$.
 \begin{itemize}
 \item At $k=9$, $r=4$, $m=2$: $K(1,3) = 9 \le 9$, $M = 2 \cdot \lcm(1,2,3) = 12$. Setting $U = (4/5, 11/15)$ kills all $8 \times 4 = 32$ cases, certifying $\rho_1(9) = 23/30 = 0.766667 > 3/4$.
 \item At $k=25\text{--}32$, $r=7$, $m=7$: $K(1,6) = 25 \le k$, $M = 7 \cdot \lcm(1,\dots,6) = 420$. The exact rational vectors in Table~\ref{tab:stage1-p7} kill all $42 \times 49 = 2{,}058$ cases per $k$ ($16{,}464$ total cases kernel-checked in \texttt{Stage1Period4And7.lean}).
@@ -256,24 +257,24 @@ f_0(s) = 16,\quad f_1(s+1) = f_1(s) + 32,\quad f_{j+2}(s+1) = f_{j+2}(s) + 2f_{j
 \]
 Induction from $s=0$ ($f_j(0) \equiv 0$, $g(0) \equiv 8 \pmod{16}$) proves~\eqref{eq:snf-mod16} for \emph{all} $s \in \N$, verified symbolically in \texttt{OcticMod16SNF.lean}.
 
-Any rational vector $w \in \Q^k$ orthogonal to $\deg \le 8$ with $w_{2t} \ge 0$, $w_{2t+1} \le 0$, and $\sum_t w_{2t} = 1$ yields $0 = \sum_i w_i z_i < \sum_t w_{2t} s_{p_{2t}}$, killing the word whenever $\sum_t w_{2t} s_{p_{2t}} \le 0$. Fixing $G = \{0,1,2,3\}$ with $s_r = 1$ ($r \in G$) and $s_r \le -\beta_{\max}$ ($r \notin G$), every word having any middle label $p_{2t} \notin G$ ($t \in M_{\mathrm{mid}}$) is killed instantly by a single-position $10$-point Lagrange Farkas witness $w^{(t)}$ with $(1 - w^{(t)}_{2t})/w^{(t)}_{2t} \le \beta_{\max}$. Because $7 \cdot 7 \equiv 1 \pmod{16}$, any five consecutive middle labels $(p_6, p_8, p_{10}, p_{12}, p_{14}) \in G^5$ determine the entire word forward and backward via~\eqref{eq:snf-mod16}, reducing $1{,}048{,}576$ words to just $1{,}024$ ($k=22$), $252$ ($k=23,24$), and $48$ ($k=25$) survivors, killed by $13, 10, 8, 5$ exact rational witnesses respectively (and additionally verified across all $4{,}194{,}304$ words in \texttt{verify\_\allowbreak independent.py}). Binning $\sum_j y_{j,i}$ in width $1/256$ then kills the opposite alternating branch exactly as in~\cite[Section~6]{zach2026}, yielding admissibility with $M=16$.
+Any rational vector $w \in \Q^k$ orthogonal to $\deg \le 8$ with $w_{2t} \ge 0$, $w_{2t+1} \le 0$, and $\sum_t w_{2t} = 1$ yields $0 = \sum_i w_i z_i < \sum_t w_{2t} s_{p_{2t}}$, killing the word whenever $\sum_t w_{2t} s_{p_{2t}} \le 0$. Fixing $G = \{0,1,2,3\}$ with $s_r = 1$ ($r \in G$) and $s_r \le -\beta_{\max}$ ($r \notin G$), every word having any middle label $p_{2t} \notin G$ ($t \in M_{\mathrm{mid}}$) is killed instantly by a single-position $10$-point Lagrange Farkas witness $w^{(t)}$ with $(1 - w^{(t)}_{2t})/w^{(t)}_{2t} \le \beta_{\max}$. Because $7 \cdot 7 \equiv 1 \pmod{16}$, any five consecutive middle labels $(p_6, p_8, p_{10}, p_{12}, p_{14}) \in G^5$ determine the entire word forward and backward via~\eqref{eq:snf-mod16}, reducing $1{,}048{,}576$ words to just $1{,}024$ ($k=22$), $252$ ($k=23,24$), and $48$ ($k=25$) survivors, killed by $13, 10, 8, 5$ exact rational witnesses respectively (and additionally verified across all $4{,}194{,}304$ words in \texttt{verify\_\allowbreak independent.py}). Binning $\sum_j y_{j,i}$ in width $1/256$ then kills the opposite alternating branch by the analogous argument to~\cite[Section~6]{zach2026}, yielding admissibility with $M=16$.
 
 \subsection{Proof of Theorem~\ref{thm:octic-shifted-p3} (\texorpdfstring{$k = 28\text{--}32$}{k=28--32}, Breaking \texorpdfstring{$1/81$}{1/81})}
 Take $m=3$, $p_i = \lfloor 3 x_i \rfloor$, and \emph{shifted-endpoint} intervals $y_i = \{3x_i\} \in [L_{p_i}, U_{p_i}) \subset [0, 1/63)$ of mean density $\rho_8 = \frac{1}{3}\sum_{p=0}^2 (U_p - L_p)$. Since $L(8,\{2,3,5\}) = 57 < 63$, every octic circle row in $[0,1/63)$ decomposes via Cyclotomic Unimodular Splitting~\cite{donahue2026wave3} as $y_i = P(i) + u_2(i) + u_3(i) + u_5(i)$.
 \begin{enumerate}
-\item \emph{Peeling $p=5$:} Since $L(8,\{2,3\}) = 84$, $|Q_{\{2,3\}}(E) u_5| < 84/63 = 4/3 < 2$, leaving only $5$ nonzero mean-zero period-$5$ orbits in $\{-1,0,+1\}^5$. Five exact integer dual vectors at $k=26$ (orthogonal to $\deg\le 8$, $(-1)^i$, and period-$3$) certify $\min\rho = 1/25 > 1/63$, forcing $u_5 \equiv 0$.
-\item \emph{Excluding mixed $u_2 + u_3$:} Since $L(8,\{2\}) = 126$, $|\Phi_2(E)\df^9 u_3| < 126/63 = 2$. Because $\Phi_2(E)\df^9 \mathbf{1}_{i\equiv 0\pmod 3} = (81, 0, -81)$ periodically, any nonzero $u_3$ must be one of the six single/double forms $u_3(i) = \pm \frac{1}{81}\mathbf{1}_{i\equiv r'\pmod 3} + \mathrm{const}$. Meanwhile $L(8,\{3\}) = 256$ bounds $|m_2| = |\df^9 u_2| < 256/63 < 4.07$, so $|m_2| \le 4$. Forty-eight exact integer dual vectors at $k=26$ certify $\min\rho = 0.01623518 > 1/63$, excluding every mixed $u_2 + u_3$ mode.
+\item \emph{Peeling $p=5$.} Put $Q(E)=(E-1)^9(E+1)(E^2+E+1)$, with $E$ the forward shift. In the stated decomposition $y=P+u_2+u_3+u_5$, $\deg P\le8$, this leaves $m=Q(E)u_5$. The circle condition gives integrality. Both signed masses of $Q$ are $84$, so $|m_i|<84/63<2$, and the period sum is zero. There are $50$ nonzero such five-tuples. The circulant action has first row $(25,0,-25,50,-50)$. For each tuple, \texttt{check\_peel.py} solves four rows with the zero-mean equation and checks all five. It verifies the dual moments and cancellation of both smaller periods on the actual $26$ sites. With $W=\sum_i\max(w_i,0)$, every admissible row would have $|w\cdot u_5|=|w\cdot y|<W/63$. The minimum over the $50$ tuples of the maximum $|w\cdot u_5|/W$ over the four distinct stored duals is $1106273/29866850>1/63$. This excludes every phase without rotating the observation window. When $m=0$, the same nonsingular system gives $u_5=0$. This finite check is separate from the Lean checks of the supplied representatives.
+\item \emph{Excluding mixed $u_2 + u_3$:} Since $L(8,\{2\}) = 126$, $|\Phi_2(E)\df^9 u_3| < 126/63 = 2$. Because $\Phi_2(E)\df^9 \mathbf{1}_{i\equiv 0\pmod 3} = (81, 0, -81)$ periodically, any nonzero $u_3$ must be one of the six single/double forms $u_3(i) = \pm \frac{1}{81}\mathbf{1}_{i\equiv r'\pmod 3} + \mathrm{const}$. Meanwhile $L(8,\{3\}) = 256$ bounds $|m_2| = |\df^9 u_2| < 256/63 < 4.07$, so $|m_2| \le 4$. Forty-eight exact integer dual vectors at $k=26$ certify $\min\rho \approx 0.01623518 > 1/63$, excluding every mixed $u_2 + u_3$ mode.
 \item \emph{Shifted-endpoint period-$3$ exclusion:} Every surviving row has either $u_3 \equiv 0$ (pure period $\le 2$) or pure $u_3(i) = \frac{1}{81} e_i$ ($e_i = \mathbf{1}_{i\equiv r'}$ or $1 - \mathbf{1}_{i\equiv r'}$). By Lucas's theorem, $\binom{9}{j} \equiv 0 \pmod{3}$ for $1 \le j \le 8$, so $\df^9(p_i + y_i) \equiv 0 \pmod{3}$ decouples into
 \[
 p_{i+9} \equiv p_i - \df^9\!\left(\tfrac{1}{81} e_i\right) \pmod{3}.
 \]
-Because the three residue classes modulo~$3$ evolve independently ($27$ words each), choosing $10$-element interlacing subsets $I$ drawing $5$ highs from one class and $5$ lows from a second class tests all $3 \times 19{,}683 = 59{,}049$ words via $3 \times 729 = 2{,}187$ decoupled cases. Lifting the lower endpoint $L_2 > 0$ breaks the single-form obstruction ($r'=0$, where high class $0$ has $\df^9 = 0$ and can sit at $p \equiv 0$, while low class $1$ cycles through $p=2$ and forces $P(i) \ge L_2 > 0$!). Our exact shifted intervals (Table~\ref{tab:octic-summary}) kill the complementary triple (\texttt{r0\_single}, \texttt{r1\_double}, \texttt{r2\_double}). Binning $\sum_j y_{j,i}$ (width $1/256$) annihilates the remaining three period-$3$ signs as in~\cite[Section~5]{zach2026}, and Lemma~4 of~\cite{zach2026} lifts the remaining pure period-$\le 2$ rows at $K(8,\{2\}) = 26 \le k$ with total multiplier $M = 3 \cdot 256 = 768$.
+Because the three residue classes modulo~$3$ evolve independently ($27$ words each), choosing $10$-element interlacing subsets $I$ drawing $5$ highs from one class and $5$ lows from a second class tests all $3 \times 19{,}683 = 59{,}049$ words via $3 \times 729 = 2{,}187$ decoupled cases. Lifting the lower endpoint $L_2 > 0$ breaks the single-form obstruction ($r'=0$, where high class $0$ has $\df^9 = 0$ and can sit at $p \equiv 0$, while low class $1$ cycles through $p=2$ and forces $P(i) \ge L_2 > 0$!). Our exact shifted intervals (Table~\ref{tab:octic-summary}) kill the complementary triple (\texttt{r0\_single}, \texttt{r1\_double}, \texttt{r2\_double}). Binning $\sum_j y_{j,i}$ (width $1/256$) annihilates the remaining three period-$3$ signs by analogy with~\cite[Section~5]{zach2026}, and Lemma~5 of~\cite{zach2026} lifts the remaining pure period-$\le 2$ rows at $K(8,\{2\}) = 26 \le k$ with total multiplier $M = 3 \cdot 256 = 768$.
 \end{enumerate}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_octic_mod16_and_shifted_p3.png}
-\caption{Octic ($D=8$) Wave-4 certificates: (a) optimal SNF mod-$16$ cap profile $U_p = (1+s_p)/256$ at $k=25$ ($48$ survivors, $+11.87\%$ over $1/256$); (b) shifted-endpoint $[L_p, U_p) \subset [0, 1/63)$ intervals at $k=32$ showing how lifting $L_2 = 399/100000$ overcomes the single-form mask ($+5.99\%$ over $1/81$); (c) relative octic gains across $k=22\text{--}25$ and $k=28\text{--}32$.}
+\caption{Octic ($D=8$) Wave-4 certificates: (a) selected SNF mod-$16$ cap profile $U_p = (1+s_p)/256$ at $k=25$ ($48$ survivors, $+11.87\%$ over $1/256$); (b) shifted-endpoint $[L_p, U_p) \subset [0, 1/63)$ intervals at $k=32$ showing how lifting $L_2 = 399/100000$ overcomes the single-form mask ($+5.99\%$ over $1/81$); (c) relative octic gains across $k=22\text{--}25$ and $k=28\text{--}32$.}
 \label{fig:octic}
 \end{figure}
 
@@ -302,14 +303,14 @@ $32$ & Shift p3 & $U=(1/63, 23/2000, 1/63),\, L=(0,0,399/10^5)$ & $247313/189000
 \end{table}
 \FloatBarrier
 
-\section{Complete Wave-4 World-Record Scoreboard}
+\section{Complete Wave-4 Coefficient Comparisons}
 \label{sec:scoreboard}
 
 Combining Theorems~\ref{thm:quadratic-dichotomy}--\ref{thm:octic-shifted-p3} with the previously established $\rho_4$ and $\gamma_{k,D}$ inputs from~\cite{zach2026,donahue2026wave3} yields twelve strictly improved binary Rankin constants $C_k$ (Table~\ref{tab:scoreboard}). Every upper bound in the Wave-4 column is certified via zero-float range-reduced rational $\operatorname{atanh}$ arithmetic in Lean~4.35.0 (\texttt{MainBounds.lean}) and independently cross-checked via big-integer repeated-squaring $\lgb$ brackets in \texttt{verify\_\allowbreak independent.py}.
 
 \begin{table}[ht]
 \centering\footnotesize
-\caption{Complete scoreboard of all twelve new Wave-4 world-record Rankin constants ($k=9$ and $k=22\text{--}32$). Prior baselines are Lewis~\cite{zach2026} ($k=9$) and Wave~3~\cite{donahue2026wave3} ($k=22\text{--}32$); O'Bryant baselines~\cite{obryant2011} are $8\sqrt{2}\approx 11.313708$ ($k=9$) and $20.000000$ ($k=22\text{--}32$).}
+\caption{Complete scoreboard of all twelve Wave-4 Rankin constants ($k=9$ and $k=22\text{--}32$). Prior baselines are Lewis~\cite{zach2026} ($k=9$) and Wave~3~\cite{donahue2026wave3} ($k=22\text{--}32$); O'Bryant baselines~\cite{obryant2011} are $8\sqrt{2}\approx 11.313708$ ($k=9$) and $20.000000$ ($k=22\text{--}32$).}
 \label{tab:scoreboard}
 \setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}rcccccrrr@{}}
@@ -334,27 +335,63 @@ $\mathbf{32}$ & $\mathbf{129141/148960}$ & $\mathbf{8/17}$ & $1/5$ & $\mathbf{24
 \end{table}
 \FloatBarrier
 
+\subsection{A numerical comparison at length 32}
+The coefficient table above uses the original Wave~4 inputs throughout.
+A different parameter row from Lewis~\cite{lewishigher} gives a smaller number.
+To isolate the effect of changing just its octic coordinate, define
+\[
+ B(t)^5=5^5\,2^4\cdot\tfrac12
+ \prod_{\rho\in\{8/9,\,1/2,\,1/5,\,t\}}\log_2(1/\rho),
+ \qquad B(t)>0.
+\]
+The following open intervals bound the positive fifth root at the two distinct inputs:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Octic input $t$ & Lower endpoint & Upper endpoint\\
+\midrule
+$3039721/243000000$ (Lewis) & $9.098391753$ & $9.098391754$\\
+$247313/18900000$ (Wave~4) & $9.079610771988$ & $9.079610771989$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an exact check, reduce each reciprocal to $2^a x$ with $1\le x\le2$.
+Put $z=1-1/x$. Integrating the geometric series yields
+\[
+ 0\le \log x-\sum_{j=1}^{64}\frac{z^j}{j}
+ \le \frac{z^{65}}{65(1-z)}.
+\]
+Apply the same bounds to $\log 2$, divide the positive intervals outwards and add $a$.
+The script \texttt{check\_comparison.py} multiplies these rational intervals
+and compares the result to the fifth powers of the endpoints.
+For the second row, \texttt{Comparison.lean} separately verifies the rational
+tests at $9.079610$ and $9.079611$.
+These calculations evaluate a formula. Deriving a new lower bound for
+$r_{32}(N)$ would also require showing that all four lifting steps, moment
+constraints and limiting hypotheses are compatible. This comparison
+makes no such inference.
+
 \section{Formal Verification Architecture, Boundaries, and Open Barriers}
 \label{sec:verification}
 
 \subsection{Zero-Mathlib Lean 4.35.0 Formalization and Multi-Kernel Audit}
-All core algebraic theorems, finite unequal-interval certificates, exact dual vectors, and zero-float rational $\operatorname{atanh}$ constant evaluations are formalized in a standalone zero-Mathlib Lean~4.35.0 library (\texttt{lean/\allowbreak Wave4Spectral/}, with \texttt{autoImplicit = false} and zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms):
+The standalone Lean library checks the following arithmetic and finite components. The reductions in the preceding proofs are part of the written argument.
 \begin{itemize}
-\item \texttt{Quadratic\allowbreak HalfSpan.lean}: Symbolic proofs of Theorem~\ref{thm:quadratic-dichotomy} for all $q, a \in \N$, the exact $4$-point interlacing quadratic annihilation identity, and the linear threshold collapse for all $k \ge 26$.
+\item \texttt{QuadraticHalfSpan.lean} proves integer bounds for the scaled orbit, a case split for coprime $q,a$ with $1\le a\le q/2$, an integer interpolation identity and threshold arithmetic. The real sequence, its mean-zero rotation model and the analytic lifting conclusion are outside those types.
 \item \texttt{Stage1\allowbreak Period4And7.lean}: Soundness of single and pair Stage-1 interpolation plus kernel-checked verification of all $32$ ($k=9$) and $8 \times 2{,}058 = 16{,}464$ ($k=25\text{--}32$) primitive cases.
 \item \texttt{Octic\allowbreak Mod16SNF.lean}: Symbolic inductive proofs of $v_{2(s+1)} - v_{2s} = 256\binom{2s}{7}$, $256 \mid (v_{2s}-1)$, the universal mod-$16$ congruence~\eqref{eq:snf-mod16} for all $s \in \N$, backward invertibility $7 \cdot 7 \equiv 1 \pmod{16}$, and compressed Farkas certification of all $1{,}576$ survivors across $k=22\text{--}25$.
 \item \texttt{Octic\allowbreak ShiftedPeriod3.lean}: Exact $L^1$ norms ($126, 84, 57$), Lucas mod-$3$ vanishing, all $5$ peel-$p=5$ duals ($>1/63$), all $48$ mixed-$p_6$ duals ($>1/63$), and greedy-cover shifted-endpoint $[L_p, U_p)$ certification of all $5 \times 2{,}187 = 10{,}935$ decoupled cases across $k=28\text{--}32$.
-\item \texttt{MainBounds.lean}: Zero-float $10$-term range-reduced rational $\operatorname{atanh}$ certification of all twelve world records and strict dominance over~\cite{zach2026,donahue2026wave3}.
-\item Auxiliary audit modules (\texttt{NonVacuity.lean}, \texttt{AdversarialTests.lean}, \texttt{VerifyAxioms.lean}, and \texttt{PalomarSolution.lean}): Non-vacuity witnesses, formal refutations of over-tight bounds ($C_{32} < 9.595$, $C_9 < 8.376$), axiom auditing, and multi-kernel export verification across \texttt{lean}, \texttt{leanchecker --fresh}, \texttt{leanchecker-paranoid --fresh}, \texttt{con-leche}, \texttt{con-ron}, and Rust \texttt{nanoda\_bin}, plus live \texttt{sorry}-injection tamper rejection.
+\item \texttt{MainBounds.lean} evaluates rational expressions with ten-term series and compares the results with the tabulated rational bounds. Its Boolean computations do not by themselves prove inequalities about real logarithms. For $1\le x\le2$ set $z=(x-1)/(x+1)$. The series for $\log x$ has terms $2z^{2j+1}/(2j+1)$. The tail from $j=m$ is at most $2z^{2m+1}/((2m+1)(1-z^2))$ by a geometric sum. Apply this after extracting powers of two, bounding $\log 2$ in the same way and using a lower denominator for an upper quotient.
+\item \texttt{VerifyAxioms.lean} lists $35$ declarations. The replay checks their dependencies, including the concrete examples and negative tests. Archived external-checker logs concern the original run. The challenge template is separate from the solution.
 \end{itemize}
 
 \subsection{Dual Independent Zero-Float Python Verifiers}
-Two zero-shared-code pure-stdlib verifiers independently audit \texttt{witness\_\allowbreak wave4\_\allowbreak spectral.json} with zero floating-point operations: \texttt{verify.py --controls} ($18$-term $\operatorname{atanh}$, compressed mod-$16$ verification, $6/6$ adversarial negative controls rejected) and \texttt{verify\_\allowbreak independent.py --controls} (zero \texttt{import math}, exact polynomial long division $(z-1)^9 \mid W(z)$ and $Q_{\{2,3\}}(z) \mid W(z)$, exhaustive brute-force scan over all $4 \times 16^5 = 4{,}194{,}304$ mod-$16$ words and all $5 \times 59{,}049 = 295{,}245$ full mod-$3$ words, independent repeated-squaring $\lgb$ brackets, and $6/6$ blind negative controls rejected).
+The two Python programs check the same witness data by different methods. One uses rational series bounds and the other uses repeated squaring for logarithms. For the mod-$3$ step both rely on the independence argument above. Each of $10{,}935$ pairs represents $27$ completions, accounting for $295{,}245$ words. The programs do not enumerate all these completions individually. Each runs six rejection tests. A separate test compares all twelve coefficient inputs against the checked Lean source.
 
 \subsection{Honest Verification Boundaries and Resistance of \texorpdfstring{$k = 5\text{--}8$}{k=5--8}}
-The analytic Rankin digit-transfer composition framework~\cite{rankin1961,obryant2011,zach2026} (Lemma~1, Proposition~2, Lemma~3, and Lemma~4 of~\cite{zach2026}) and the previously established $\rho_4$ and $\gamma$ inputs from~\cite{zach2026,donahue2026wave3} are proved mathematically here and in~\cite{zach2026,donahue2026wave3} rather than formalized end-to-end inside Lean~4. Likewise, systematic negative searches confirm that at short lengths $k = 5\text{--}8$, single-modulus unequal-interval lifts encounter exact algebraic ceilings: $D=1$ period-$3$ unequal intervals hit $2/3$ at $k=5,6$; $D=2$ period-$2$ unequal intervals hit $1/4$ at $k=5,6$ and $23/90$ at $k=7$; and $D=2$ period-$3$ hits $1/3$ at $k=8$. Improving $k=5\text{--}8$ likely requires genuinely non-periodic or coupled multi-stage constructions beyond the single-stage periodic-lift paradigm.
+The transfer step uses the decomposition, sum-of-squares and composition arguments of~\cite{zach2026}. The inherited density and final-stage inputs remain dependencies of the numerical interpretation. The comparisons are conditional on these inputs and the stated analytic arguments. The short-length searches for $5\le k\le8$ do not give an optimality theorem here.
 
-\medskip\noindent\textbf{AI-Assistance Disclosure.} Computational discovery, linear programming exploration, Lean~4 formalization drafting, and LaTeX preparation were carried out by Alexander Stephen Donahue using AI research assistants. All mathematical proofs, formal Lean~4 kernels, independent zero-float verifiers, and artifact checksums were executed and audited directly by machine without human-in-the-loop shortcuts.
+\medskip\noindent\textbf{Disclosure.} The author used AI assistance for exploration, Lean development and typesetting. Codex assisted with this revision and its tests. This is an unrefereed manuscript.
 
 {\raggedright\bibliographystyle{plain}
 \bibliography{references}}
