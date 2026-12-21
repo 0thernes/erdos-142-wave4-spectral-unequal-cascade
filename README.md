@@ -4,7 +4,7 @@
 
 Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Unrefereed preprint, revised 20 December 2026 with AI assistance.
 
-The Wave 4 study considers Rankin-type lower bounds for $r_k(N)$, the largest size of a subset of $[0,N)$ avoiding nonconstant arithmetic progressions of length $k$. The paper combines a periodic decomposition, interpolation and finite checks of unequal intervals. The analytic transfer to a bound for $r_k(N)$ depends on the stated hypotheses and cited results. The [Lean code](lean/Wave4Spectral) covers the arithmetic described below. Erdős problem 142 asks for an asymptotic formula.
+The Wave 4 study considers Rankin-type lower bounds for $r_k(N)$, the largest size of a subset of $[0,N)$ avoiding nonconstant arithmetic progressions of length $k$. The paper combines a periodic decomposition, interpolation and finite checks of unequal intervals. The analytic transfer to a bound for $r_k(N)$ depends on the stated hypotheses and cited results. The [Lean code](lean/Wave4Spectral) covers the arithmetic described below. Erdős problem 142 asks for an asymptotic formula. That asymptotic remains open.
 
 ## What can be checked here
 
